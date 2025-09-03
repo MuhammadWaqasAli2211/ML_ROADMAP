@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Preprocessing Roadmap</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #007acc;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-size: 20px;
+      border: 1px solid #007acc;
+      padding: 7px;
+      border-radius: 5px;
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    .term {
+      font-weight: bold;
+      color: #e67e22;
+    }
+
+    /* Accordion Styling */
+    .accordion {
+      background: #eef6fb;
+      color: #333;
+      cursor: pointer;
+      padding: 10px 15px;
+      margin-top: 10px;
+      border: none;
+      text-align: left;
+      outline: none;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .accordion:hover {
+      background: #d8efff;
+    }
+
+    .panel {
+      padding: 0 15px;
+      display: none;
+      overflow: hidden;
+      background: #f9f9f9;
+      border-left: 3px solid #4facfe;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+
+    pre {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Machine Learning Preprocessing Roadmap
+  </header>
+
+  <div class="container">
+    <h2>1. Data Inspection (Exploratory Data Analysis - EDA)</h2>
+    <p><strong>Kya karte hain?</strong><br>Raw dataset ko pehle dekhte hain — size, shape, column names, data types, aur missing values check karte hain.</p>
+    <p><strong>Reason:</strong> Taake humein data ka overall structure samajh aaye aur potential problems (missing data, outliers, imbalance) identify ho jayein.</p>
+    <p><span class="term">Term:</span> EDA (Exploratory Data Analysis) = data ki exploration aur patterns samajhna.</p>
+    <button class="accordion">📂 Show Code</button>
+    <div class="panel">
+      <pre>
+import pandas as pd
+df = pd.read_csv("data.csv")
+print(df.shape)
+print(df.info())
+print(df.head())
+      </pre>
+    </div>
+
+    <h2>2. Data Cleaning</h2>
+    <p><strong>Kya karte hain?</strong><br>Missing values handle karna (imputation ya removal).<br>Duplicates remove karna.<br>Data type conversion (string → numeric).</p>
+    <p><strong>Reason:</strong> Garbage data = garbage model (isko kehte hain GIGO principle → Garbage In Garbage Out).</p>
+    <p><span class="term">Term:</span> Data Cleaning = noise aur irrelevant data ko remove karna.</p>
+    <button class="accordion">📂 Show Code</button>
+    <div class="panel">
+      <pre>
+from sklearn.impute import SimpleImputer
+imputer = SimpleImputer(strategy="median")
+df["Age"] = imputer.fit_transform(df[["Age"]])
+      </pre>
+    </div>
+
+    <h2>3. Outlier Detection & Treatment</h2>
+    <p><strong>Kya karte hain?</strong><br>Extreme unusual values detect karte hain (boxplot, z-score, IQR method).</p>
+    <p><strong>Treatment:</strong><br>Winsorization → extreme values ko cap kar dena (upper/lower limit par fix kar dena).<br>Removal → outliers ko drop karna.</p>
+    <p><strong>Reason:</strong> Outliers training ko disturb karte hain aur model ko biased bana dete hain.</p>
+    <p><span class="term">Term:</span> Winsorization = outliers ko extreme limit se replace karna instead of remove.</p>
+
+    <h2>4. Feature Engineering</h2>
+    <p><strong>Kya karte hain?</strong><br>New variables banana (feature extraction).<br>Categorical variables → numerical (encoding).<br>Date/time ko useful parts mein todna (day, month, year).</p>
+    <p><strong>Reason:</strong> Model raw data ko samajh nahi sakta, isliye meaningful features banane padte hain.</p>
+    <p><span class="term">Term:</span> Feature Engineering = new informative features create karna to boost performance.</p>
+    <button class="accordion">📂 Show Code</button>
+    <div class="panel">
+      <pre>
+df = pd.get_dummies(df, columns=["City"], drop_first=True)
+      </pre>
+    </div>
+
+    <h2>5. Feature Scaling (Normalization / Standardization)</h2>
+    <p><strong>Kya karte hain?</strong><br>Standardization → mean = 0, standard deviation = 1.<br>Normalization → values ko 0-1 range mein scale karna.</p>
+    <p><strong>Reason:</strong> Gradient descent based models (linear regression, logistic regression, neural networks) fast aur stable converge karte hain.</p>
+    <p><span class="term">Term:</span> Standardization = data ko center aur scale karna.<br>Normalization = values ko ek bounded range mein laana.</p>
+    <button class="accordion">📂 Show Code</button>
+    <div class="panel">
+      <pre>
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+df[["Salary","Age"]] = scaler.fit_transform(df[["Salary","Age"]])
+      </pre>
+    </div>
+
+    <h2>6. Feature Selection / Dimensionality Reduction</h2>
+    <p><strong>Kya karte hain?</strong><br>Irrelevant features ko drop karna (filter methods, correlation analysis).<br>PCA (Principal Component Analysis) use karke dimensionality kam karna.</p>
+    <p><strong>Reason:</strong> Extra features → overfitting aur computation slow.</p>
+    <p><span class="term">Term:</span> Dimensionality Reduction = features ki ginti kam karna without losing much info.</p>
+
+    <h2>7. Data Splitting (Train-Test Split)</h2>
+    <p><strong>Kya karte hain?</strong><br>Dataset ko Training Set (80%) aur Testing Set (20%) mein divide karte hain.</p>
+    <p><strong>Reason:</strong> Training ke liye alag data aur model evaluation ke liye unseen test data chahiye hota hai.</p>
+    <p><span class="term">Term:</span> Train-Test Split = data ko train aur test sets mein baantna.</p>
+    <button class="accordion">📂 Show Code</button>
+    <div class="panel">
+      <pre>
+from sklearn.model_selection import train_test_split
+X = df.drop("LoanGuaranteed", axis=1)
+y = df["LoanGuaranteed"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+      </pre>
+    </div>
+
+    <h2>8. Model Training (Learning Weights)</h2>
+    <p><strong>Kya karte hain?</strong><br>Model dataset ke input-output relationships seekhta hai by adjusting weights.</p>
+    <p><strong>Reason:</strong> Training ke dauraan model apne parameters ko optimize karta hai taake prediction error kam ho.</p>
+    <p><span class="term">Term:</span><br>Weights = parameters jo model input se output map karne ke liye learn karta hai.<br>Convergence = wo point jahan aur training se error significantly improve nahi hota.</p>
+    <button class="accordion">📂 Show Code</button>
+    <div class="panel">
+      <pre>
+from sklearn.linear_model import LogisticRegression
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+
+y_prediction = model.predict(X_test)
+      </pre>
+    </div>
+
+    <h2>9. Model Evaluation</h2>
+    <p><strong>Kya karte hain?</strong><br>Test set pe metrics calculate karte hain:<br>Classification → Accuracy, Precision, Recall, F1-score, AUC.<br>Regression → MSE, RMSE, R².</p>
+    <p><strong>Reason:</strong> Taake model ki generalization ability samajh aaye.</p>
+    <p><span class="term">Term:</span> Evaluation Metrics = quantitative measures to judge performance.</p>
+<button class="accordion">📂 Show Code</button>
+    <div class="panel">
+      <pre>
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+import seaborn as sns
+import matplotlib.pyplot as plt
+# Accuracy
+print("Accuracy:", accuracy_score(y_test, y_prediction))
+
+# Detailed report
+print("Classification Report:\n", classification_report(y_test, y_prediction))
+
+# Confusion Matrix
+sns.heatmap(confusion_matrix(y_test, y_prediction), annot=True, fmt='d', cmap='Blues')
+plt.title("CONFUSION MATRIX")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+      </pre>
+    </div>
+    <h2>10. Model Optimization</h2>
+    <p><strong>Kya karte hain?</strong><br>Hyperparameter tuning (GridSearchCV, RandomSearchCV).<br>Cross-validation (data ko multiple folds mein split karke average accuracy nikalna).</p>
+    <p><strong>Reason:</strong> Best model settings choose karna aur overfitting avoid karna.</p>
+    <p><span class="term">Term:</span> Cross-validation = multiple train-test splits banake robust evaluation karna.</p>
+    
+    
+</div>
+
+  <script>
+    const acc = document.getElementsByClassName("accordion");
+    for (let i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function () {
+        this.classList.toggle("active");
+        let panel = this.nextElementSibling;
+        panel.style.display = (panel.style.display === "block") ? "none" : "block";
+      });
+    }
+  </script>
+</body>
+</html>
